@@ -1,0 +1,13 @@
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+# JSON value, parser and serializer. Rust dialect (.rs) for now; milestone 6 proves the parser.
+rattle_library(
+    name = "json",
+    deps = ["@rattle//library/std"],
+)
+
+rattle_test(
+    name = "json_test",
+    size = "small",
+    crate = ":json",
+)
