@@ -1,0 +1,15 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# Milestone 1: a program that Rattle builds and proves from this module.
+rattle_binary(
+    name = "hello",
+    deps = ["@rattle//library/std"],
+)
+
+sh_test(
+    name = "hello_test",
+    srcs = ["hello_test.sh"],
+    args = ["$(rootpath :hello)"],
+    data = [":hello"],
+)
