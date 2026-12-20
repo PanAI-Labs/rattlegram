@@ -1,0 +1,16 @@
+//! Milestone 1: the smallest program that shows the toolchain working from this module.
+//!
+//! `answer` is total and has a contract, so the build proves it: it can't overflow or panic, and it
+//! returns 42. `main` prints, so it is unconfined and promises nothing itself.
+
+#[total]
+fn answer() -> u32
+    ensures { result ≡ 42 }
+{
+    6 * 7
+}
+
+#[unconfined]
+fn main() {
+    println!("Hello from rattlegram! 6 * 7 = {}", answer());
+}

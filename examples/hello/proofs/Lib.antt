@@ -1,0 +1,2 @@
+-- The default tactic closes `answer`'s goals: 6 * 7 fits in a u32 and equals 42.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

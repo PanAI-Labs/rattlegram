@@ -1,0 +1,14 @@
+"""rattlegram: a Telegram Bot API framework in Rattle."""
+
+module(name = "rattlegram")
+
+bazel_dep(name = "rules_shell", version = "0.8.0")
+
+# Rattle has no registry release, so we pin it as a git submodule (third_party/rattle) and point Bazel at
+# its `rattle/` folder, as Rattle's own tests/outside does. To use another checkout, put
+# `common --override_module=rattle=/path/to/rattle/rattle` in user.bazelrc.
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "third_party/rattle/rattle",
+)

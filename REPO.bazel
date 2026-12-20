@@ -1,0 +1,2 @@
+# The Rattle checkout is its own Bazel module, so its packages are not ours.
+ignore_directories(["third_party/rattle"])

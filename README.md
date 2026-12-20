@@ -43,6 +43,26 @@ rattlegram/
   examples/    echo bot
 ```
 
+## Building
+
+Rattle needs x86-64 Linux with AVX2. Rattle ships no prebuilt compiler, so get one of these two ways:
+
+```sh
+git submodule update --init
+tools/install_rattle.sh path/to/rattle-x86_64-linux.gz       # a binary bootstrapped from the pinned commit
+(cd third_party/rattle/rattle && ./bootstrap.sh)              # or build it: about 5 hours on 4 cores
+```
+
+Then:
+
+```sh
+bazel run //examples/hello              # proves and runs hello-world
+bazel test //examples/hello:hello_test
+```
+
+Put local Bazel settings (a registry mirror, another Rattle checkout via `--override_module=rattle=...`) in an
+untracked `user.bazelrc`.
+
 ## Milestones
 
 1. Bazel module that builds a hello-world against Rattle.
