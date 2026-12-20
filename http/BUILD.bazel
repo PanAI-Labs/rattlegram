@@ -1,0 +1,14 @@
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+# HTTP/1.1 client over std::net::TcpStream, for a local Bot API server.
+rattle_library(
+    name = "http",
+    deps = ["@rattle//library/std"],
+)
+
+# Some tests talk to a server thread on 127.0.0.1, which the sandbox's loopback allows.
+rattle_test(
+    name = "http_test",
+    size = "small",
+    crate = ":http",
+)
