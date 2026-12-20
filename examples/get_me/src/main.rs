@@ -2,9 +2,11 @@
 //!
 //! Reads the token from `BOT_TOKEN`, and the server from `BOT_API_HOST` (default 127.0.0.1)
 //! and `BOT_API_PORT` (default 8081). Prints the bot's user, or the error and exits with 1.
+//! Gives up if the server sends nothing for 60 seconds.
 
 use std::env;
 use std::process;
+use std::time::Duration;
 
 use client::{Bot, Error, DEFAULT_PORT};
 
@@ -37,6 +39,9 @@ fn main() {
             process::exit(2);
         }
     };
+    // Fail instead of hanging if the server never answers. The first call can take a while,
+    // since the server logs the bot in to Telegram then.
+    bot.set_timeout(Some(Duration::from_secs(60)));
     match bot.get_me() {
         Ok(me) => {
             println!("id:         {}", me.id);
