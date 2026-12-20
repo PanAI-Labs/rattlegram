@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# Milestone 2: calls getMe through a local Bot API server and prints the bot's user.
+#   BOT_TOKEN=123:ABC bazel run //examples/get_me
+rattle_binary(
+    name = "get_me",
+    deps = [
+        "//client",
+        "@rattle//library/std",
+    ],
+)

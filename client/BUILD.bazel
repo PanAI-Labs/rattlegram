@@ -1,0 +1,18 @@
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+# The Bot API client: Bot, method calls, the response envelope and Bot API types.
+rattle_library(
+    name = "client",
+    deps = [
+        "//http",
+        "//json",
+        "@rattle//library/std",
+    ],
+)
+
+# Some tests talk to a fake Bot API server thread on 127.0.0.1.
+rattle_test(
+    name = "client_test",
+    size = "small",
+    crate = ":client",
+)

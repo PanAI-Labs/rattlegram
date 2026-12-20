@@ -58,10 +58,31 @@ Then:
 ```sh
 bazel run //examples/hello              # proves and runs hello-world
 bazel test //examples/hello:hello_test
+bazel test //json:json_test //http:http_test //client:client_test
 ```
 
 Put local Bazel settings (a registry mirror, another Rattle checkout via `--override_module=rattle=...`) in an
 untracked `user.bazelrc`.
+
+## Running a local Bot API server
+
+rattlegram talks plain HTTP to Telegram's [`telegram-bot-api`](https://github.com/tdlib/telegram-bot-api) server,
+which listens on port 8081 by default. It needs an `api_id` and `api_hash` from <https://my.telegram.org>. Build
+it from that repository, or use the community Docker image:
+
+```sh
+docker run -d -p 8081:8081 -e TELEGRAM_API_ID=<api_id> -e TELEGRAM_API_HASH=<api_hash> aiogram/telegram-bot-api
+```
+
+Then check the token with `getMe`:
+
+```sh
+BOT_TOKEN=<token from @BotFather> bazel run //examples/get_me
+# BOT_API_HOST and BOT_API_PORT pick another server.
+```
+
+To receive updates through a local server (milestone 3), log the bot out of Telegram's cloud server once first, with
+`https://api.telegram.org/bot<token>/logOut`. `getMe` works without that.
 
 ## Milestones
 
